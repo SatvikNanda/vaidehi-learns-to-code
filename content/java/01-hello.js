@@ -35,6 +35,65 @@ Instead of writing a separate book for each country, you write it once in a comm
 | JRE | Java Runtime Environment: what is needed to run programs |
 | JVM | the virtual machine that executes bytecode |
 
+## What is a compiler?
+Deep down, a computer's processor understands only **machine code**: instructions written as 0s and 1s. You write in words like {{System.out.println}}. Someone has to translate.
+
+A **compiler** is a program that translates your **whole** source code into another form **before** the program runs. While translating, it checks your grammar and types. If it finds a mistake, it reports it and produces nothing.
+
+An **interpreter** is a program that reads your code and carries it out as it goes.
+
+:::analogy Translating a book
+A **compiler** translates the entire book first, then hands you the finished translation. An **interpreter** sits beside you and translates aloud, sentence by sentence, while you listen.
+:::
+
+## What is javac?
+{{javac}} is the name of Java's compiler: **Java c**ompiler. It is a program that comes with the JDK. You give it a {{.java}} file and it gives you back a {{.class}} file.
+
+## What is bytecode?
+{{javac}} does not produce machine code directly. It produces **bytecode**: a halfway language that no real processor speaks, but every **JVM** understands. The JVM turns it into machine code for the computer it is running on.
+
+:::flow Two steps, two programs
+📄 Main.java: source code, written by you, readable by people
+🛠️ javac Main.java: the compiler checks and translates
+📦 Main.class: bytecode, readable by the JVM
+☕ java Main: the JVM runs it, using the interpreter and a just-in-time (JIT) compiler
+:::
+
+:::tip
+This is why Java can "write once, run anywhere". The same {{Main.class}} works on Windows, Mac and Linux, because each has its own JVM.
+:::
+
+## Compile errors and runtime errors
+A **compile error** is found by {{javac}}. The program does not run at all. Here a semicolon is missing:
+
+:::code norun
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello")
+    }
+}
+===
+Main.java:3: error: ';' expected
+:::
+
+Read it as: file {{Main.java}}, line 3, a semicolon was expected.
+
+A **runtime error** happens **while** the program is running. The grammar is fine, so {{javac}} accepts it, but this crashes with an {{ArithmeticException}} because you cannot divide a whole number by zero:
+
+:::code norun
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(10 / 0);
+    }
+}
+:::
+
+:::challenge See the compiler at work
+Open a terminal in the folder with your Main.java. Run {{javac Main.java}} and find the new Main.class file. Run {{java Main}}. Then delete one semicolon, compile again and read the message.
+===
+No new output from javac means success. It only speaks up when something is wrong.
+:::
+
 ## Setting up
 1. Install a **JDK** (version 21 or newer), for example from adoptium.net.
 2. Install VS Code with the "Extension Pack for Java", or IntelliJ IDEA Community.
@@ -102,12 +161,12 @@ public class Main {
 Java looks wordy at first. Type this program from memory three times and those words will stop being scary.
 :::
 @quiz
-Q Who is known as the creator of Java?
-+ James Gosling
-- Guido van Rossum
-- Bjarne Stroustrup
-- Linus Torvalds
-! James Gosling led Java's design at Sun.
+Q What is a compiler?
++ A program that translates your whole source code before it runs
+- A program that only stores your files
+- The part of the computer that displays text
+- A mistake in your code
+! It checks and translates the code; running it is a separate step.
 Q What does javac do?
 + Compiles source code into bytecode
 - Runs bytecode
@@ -150,12 +209,12 @@ Q What should the file containing public class Student be named?
 - Main.java
 - Student.class.java
 ! The public class name must match the file name.
-Q What do curly braces do?
-+ Group code into a block
-- Create a comment
-- Print text
-- End the program
-! They mark where classes and methods begin and end.
+Q You forget a semicolon and run javac. What happens?
++ A compile error is reported and no new bytecode is produced
+- The program runs and crashes halfway
+- javac adds the semicolon for you
+- The program runs but skips that line
+! The compiler rejects the file before anything can run.
 Q Which should you install to write Java programs?
 + JDK
 - Only a web browser

@@ -39,6 +39,41 @@ You write code in a file ending in {{.py}}. A program called the **Python interp
 🖥️ Results appear on the screen
 :::
 
+## What is an interpreter? What is a compiler?
+Deep down, a computer's processor understands only **machine code**: instructions written as 0s and 1s. You write in words like {{print}}. Someone has to translate.
+
+- An **interpreter** is a program that reads your code and carries it out. Python uses one.
+- A **compiler** is a program that translates your **whole** source code into another form **before** anything runs. Java and C are usually described this way.
+
+:::analogy Translating a book
+A **compiler** translates the entire book first, then hands you the finished translation. An **interpreter** sits beside you and translates aloud, sentence by sentence, while you listen.
+:::
+
+:::tip A small secret
+Python first compiles your file into **bytecode** (a halfway language) behind the scenes, then its virtual machine runs that. You never have to do this step yourself: you just run the file.
+:::
+
+## Syntax errors and runtime errors
+A **syntax error** is broken grammar. Python notices it **before running anything**, so even the correct first line below prints nothing:
+
+:::code norun
+print("This never appears")
+print("Oops"
+:::
+
+A **runtime error** happens **while** the program is running. The lines before it do run, then it stops with a {{ZeroDivisionError}}:
+
+:::code norun
+print("This appears first")
+print(10 / 0)
+:::
+
+:::challenge Meet your error messages
+Type both examples above, run them, and compare what appears on the screen. Find the line number in each message.
+===
+Read the last line of the message first: it names the error.
+:::
+
 ## Setting up your computer
 1. Go to python.org, open **Downloads**, and install the latest Python 3.
 2. On Windows, tick **"Add python.exe to PATH"** in the installer.
@@ -101,12 +136,12 @@ Q Which file extension do Python programs use?
 - .pt
 - .python
 ! Python source files end in .py.
-Q Who created Python?
-+ Guido van Rossum
-- James Gosling
-- Dennis Ritchie
-- Bill Gates
-! Guido van Rossum released Python in 1991. James Gosling created Java.
+Q What does a compiler do?
++ Translates the whole source code before it runs
+- Runs the program without translating anything
+- Types the code for you
+- Deletes lines that contain mistakes
+! Translation happens first, running comes afterwards.
 Q> What is the output?
 | print("Code")
 | print("Chai")
