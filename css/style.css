@@ -34,7 +34,6 @@ main { max-width: 900px; margin: 0 auto; padding: 1rem 16px 10rem; }
 .hero.small h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); }
 .tag { font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
 .letter { background: var(--card); border: 2px dashed var(--pink); border-radius: 18px; padding: 1.2rem 1.5rem; }
-.letter .sign { text-align: right; font-style: italic; }
 .panels, .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .cards { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 1rem 0; }
 .panel { display: block; text-decoration: none; color: #fff; border-radius: 22px; padding: 1.5rem; transition: transform .2s; }
@@ -155,3 +154,12 @@ details summary { cursor: pointer; }
 .confetti { position: fixed; top: -12px; width: 9px; height: 14px; z-index: 20; pointer-events: none; animation: fall 2.8s linear forwards; }
 @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+body.locked > header, body.locked > main, body.locked > #robot, body.locked > #progressbar { display: none !important; }
+#lock { min-height: 100vh; display: grid; place-items: center; padding: 16px; text-align: center; }
+#lock form { background: var(--card); border: 2px solid var(--brand); border-radius: 20px; padding: 1.5rem; width: min(360px, 100%); }
+#lock h1 { margin: .3rem 0; font-size: 1.5rem; }
+#lock input, #lock button { display: block; width: 100%; margin-top: .6rem; }
+#lock input { font: inherit; padding: .5rem .8rem; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+#lock button { background: var(--brand); color: #fff; }
+#lock .msg { min-height: 1.7em; color: var(--bad); margin: .6rem 0 0; }

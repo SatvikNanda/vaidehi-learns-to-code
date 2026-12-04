@@ -20,7 +20,7 @@ Download the repository and open `index.html`. No installation or build step is 
 
 | To change | Edit |
 | --- | --- |
-| The welcome note on the home page | `content/welcome.js` |
+| The private welcome note and passkey | `content/welcome.js`, then `node tools/lock.js` |
 | A chapter | `content/python/*.js` or `content/java/*.js` |
 | Order of chapters, or add one | `content/manifest.js` |
 | The final question banks | `content/python/final.js`, `content/java/final.js` |
@@ -40,3 +40,13 @@ node tools/verify.js
 ```
 
 It checks that every chapter has 10 well-formed questions and runs the examples to confirm that the outputs shown on the site are the real ones.
+
+## The passkey screen
+
+`content/welcome.js` is private and git-ignored. `node tools/lock.js` encrypts it with a passkey into `content/locked.js`, which is safe to commit. The site then opens on a lock screen. The lessons themselves are not secret, since they are readable in this public repository. Only the welcome note is protected.
+
+On a new computer, create `content/welcome.js` again before running the tool:
+
+```js
+window.WELCOME = { title: "Your heading", paragraphs: ["Your note."] };
+```

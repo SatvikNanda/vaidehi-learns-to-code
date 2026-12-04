@@ -236,7 +236,7 @@
     };
     app.innerHTML = `
       <section class="hero"><h1>Hello, ${STUDENT}! 👋</h1><p class="sub">From “what is code?” to writing your own programs.</p></section>
-      <section class="letter"><div class="tag">💌 A note for you</div><h2>${esc(WELCOME.title)}</h2>${WELCOME.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}<p class="sign">${esc(WELCOME.signature)}</p></section>
+      <section class="letter"><div class="tag">💌 A note for you</div><h2>${esc(WELCOME.title)}</h2>${WELCOME.paragraphs.map(p => `<p>${esc(p)}</p>`).join('')}</section>
       <h2 class="center">Choose your adventure</h2>
       <section class="panels">
         ${panel('python', 'Reads almost like English. A friendly first language used in AI, data, automation and web.')}
@@ -354,7 +354,7 @@
     s.src = 'content/' + f + '.js';
     s.async = false;
     s.onload = s.onerror = () => {
-      if (--pending === 0) { window.addEventListener('hashchange', route); route(); }
+      if (--pending === 0) unlock(() => { window.addEventListener('hashchange', route); route(); });
     };
     document.body.appendChild(s);
   });
