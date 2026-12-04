@@ -50,3 +50,7 @@ On a new computer, create `content/welcome.js` again before running the tool:
 ```js
 window.WELCOME = { title: "Your heading", paragraphs: ["Your note."] };
 ```
+
+## After changing code or content
+
+Browsers keep old copies of files. When you publish a change, raise the number in every `?v=3` in `index.html` and `js/app.js` (to `?v=4`, then `?v=5`, and so on) so everyone gets the new files.

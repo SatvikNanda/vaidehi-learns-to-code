@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Vaidehi Learns to Code</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <header id="top">
@@ -42,10 +42,19 @@
     </button>
   </div>
 
-  <script src="js/core.js"></script>
-  <script src="content/locked.js"></script>
-  <script src="js/lock.js"></script>
-  <script src="content/manifest.js"></script>
-  <script src="js/app.js"></script>
+  <script>
+    /* Never leave a blank page: say what went wrong. */
+    addEventListener("error", function (e) {
+      var app = document.getElementById("app");
+      if (app && !app.textContent.trim() && !document.getElementById("lock")) {
+        app.textContent = "Something did not load. Press Ctrl + F5 to refresh. (" + e.message + ")";
+      }
+    });
+  </script>
+  <script src="js/core.js?v=3"></script>
+  <script src="content/locked.js?v=3"></script>
+  <script src="js/lock.js?v=3"></script>
+  <script src="content/manifest.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
