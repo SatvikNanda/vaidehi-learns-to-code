@@ -7,7 +7,7 @@
   window.addDsa = s => stages.push(s);
 
   /* Stages that are planned but not written yet. */
-  const UPCOMING = [['🔥', 'Heap / Priority Queue'], ['🧭', 'Backtracking'], ['🕸️', 'Graphs'], ['🧩', 'Dynamic Programming'], ['🍬', 'Greedy & Intervals'], ['🔡', 'Tries & Advanced Trees'], ['🐉', 'Hard Mix']];
+  const UPCOMING = [['🕸️', 'Graphs'], ['🧩', 'Dynamic Programming'], ['🍬', 'Greedy & Intervals'], ['🔡', 'Tries & Advanced Trees'], ['🐉', 'Hard Mix']];
 
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const lc = slug => 'https://leetcode.com/problems/' + encodeURIComponent(slug) + '/';
@@ -32,21 +32,22 @@
   /* ---------- little pictures ---------- */
   function level(t) {
     t = String(t).toLowerCase().replace(/\s/g, '');
-    if (/2\^n|n!|2ⁿ/.test(t)) return 6;
+    if (/\d\^[a-z]|\^\(|n!|2ⁿ/.test(t)) return 6;                    // exponential or factorial
     if (/^o\(1\)/.test(t)) return 1;
-    if (/^o\(logn\)/.test(t)) return 2;
-    if (/^o\(n\)/.test(t)) return 3;
+    if (/^o\(log/.test(t)) return 2;                              // log n, log k, log(m*n)
+    if (/^o\([a-z](\+[a-z])*\)|^o\([a-z]\/[a-z]\)|^o\(max\(/.test(t)) return 3;      // n, k, h, n+m, max(n,m)
     if (/n\^2|n²|n\*m|m\*n/.test(t)) return 5;
-    return 4;
+    return 4;                                                     // n log n and similar
   }
   const MOOD = ['', 'Instant', 'Very fast', 'Fast', 'Good', 'Slow', 'Very slow'];
   function meter(label, icon, text) {
-    const lv = level(text);
+    const short = (text.match(/^O\((?:[^()]|\([^()]*\))*\)/) || [text])[0];   // the O(...) part only
+    const lv = level(short);                                                    // so a note cannot change the bars
+    let rest = text.slice(short.length).trim();
+    if (rest.startsWith('(') && rest.endsWith(')')) rest = rest.slice(1, -1).trim();
     const segs = [1, 2, 3, 4, 5, 6].map(i => `<i class="${i <= lv ? 'on s' + i : ''}" style="animation-delay:${i * 90}ms"></i>`).join('');
-    const short = (text.match(/^O\((?:[^()]|\([^()]*\))*\)/) || [text])[0];
-    const rest = text.slice(short.length).trim();
     return `<div class="meter2"><div class="mhead"><span>${icon} ${label}</span><b>${esc(short)}</b></div><div class="segs">${segs}</div>
-      <small>${MOOD[lv]}${rest ? ' · ' + esc(rest.replace(/^[\s(]+|[\s)]+$/g, '')) : ''}</small></div>`;
+      <small>${MOOD[lv]}${rest ? ' · ' + esc(rest) : ''}</small></div>`;
   }
 
   function ring(done, total) {

@@ -356,7 +356,7 @@
   let pending = CONTENT_FILES.length;
   CONTENT_FILES.forEach(f => {
     const s = document.createElement('script');
-    s.src = 'content/' + f + '.js?v=4';
+    s.src = 'content/' + f + '.js?v=5';
     s.async = false;
     s.onload = s.onerror = () => {
       if (--pending === 0) unlock(() => { window.addEventListener('hashchange', route); route(); });
