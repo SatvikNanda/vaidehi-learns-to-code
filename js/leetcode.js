@@ -169,7 +169,7 @@
     return `<article class="pcard p${p.slot}">
       <header class="phead">
         <img src="${esc(p.avatar)}" alt="" width="64" height="64" referrerpolicy="no-referrer">
-        <div><h2><a href="https://leetcode.com/u/${encodeURIComponent(p.username)}/" target="_blank" rel="noopener">${esc(p.username)}</a></h2>
+        <div><h2><a href="https://leetcode.com/u/${encodeURIComponent(p.username)}/" target="_blank" rel="noopener">${esc(p.name || p.username)}</a></h2>
           <div class="lvl">${lv.icon} <b>${lv.name}</b> <small>· rank ${rank}</small></div></div>
       </header>
       <div class="xp"><div class="xpbar"><div style="width:${Math.round(lv.pct * 100)}%"></div></div>
@@ -187,7 +187,7 @@
   }
 
   function emptyCard(p) {
-    if (p.error) return `<article class="pcard p${p.slot} waiting"><div class="big">⚠️</div><h2>${esc(p.username)}</h2><p>${esc(p.error)}</p><p class="empty">Check the spelling, and that the LeetCode profile is public.</p></article>`;
+    if (p.error) return `<article class="pcard p${p.slot} waiting"><div class="big">⚠️</div><h2>${esc(p.name || p.username)}</h2><p>${esc(p.error)}</p><p class="empty">Check the spelling, and that the LeetCode profile is public.</p></article>`;
     return `<article class="pcard p${p.slot} waiting"><div class="big floaty">🤖</div><h2>Player ${p.slot}</h2><p>This spot is waiting for a challenger.</p>
       <p class="empty">Add their LeetCode username to <code>tools/leetcode-users.json</code> and update the numbers.</p></article>`;
   }
@@ -195,8 +195,8 @@
   function versus(a, b) {
     const x = total(a), y = total(b), s = x + y;
     const pa = s ? Math.round(x / s * 100) : 50;
-    const lead = x === y ? (s ? 'Dead level!' : 'The race has not started yet.') : `${esc(x > y ? a.username : b.username)} leads by ${Math.abs(x - y)}`;
-    return `<section class="vs"><div class="vsrow"><b>${esc(a.username)} <span>${x}</span></b><em>VS</em><b><span>${y}</span> ${esc(b.username)}</b></div>
+    const lead = x === y ? (s ? 'Dead level!' : 'The race has not started yet.') : `${esc(x > y ? (a.name || a.username) : (b.name || b.username))} leads by ${Math.abs(x - y)}`;
+    return `<section class="vs"><div class="vsrow"><b>${esc(a.name || a.username)} <span>${x}</span></b><em>VS</em><b><span>${y}</span> ${esc(b.name || b.username)}</b></div>
       <div class="vsbar"><div class="l" style="width:${pa}%"></div><div class="r" style="width:${100 - pa}%"></div></div><p class="center sub">${lead}</p></section>`;
   }
 

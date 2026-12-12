@@ -61,6 +61,20 @@ The 🏆 LeetCode page shows a dashboard for up to two LeetCode users: solved pr
 
 Each run adds one growth point per day and keeps every recent solve it has seen, so run it regularly.
 
+## The DSA Roadmap
+
+The 🗺️ DSA page is a guided order of LeetCode problems, in stages from easy to hard. Each problem title opens LeetCode. When a player solves a problem (the tracker sees it, or they tap "I solved it"), its guide unlocks: key concept, the trick, time and space complexity, and a Java solution.
+
+Problems live in `content/dsa/NN-name.js`, one stage per file, written as `addDsa({ id, icon, title, blurb, problems: [...] })`. Every problem needs: `n` (LeetCode number), `slug` (from the LeetCode URL), `title`, `diff`, `ask`, `example`, `hint`, `concept`, `trick`, `time`, `space`, `java` (a `class Solution`) and `test` (Java lines that call it and use `check(condition, "message")`). The tests may use `L(1,2,3)` to build a linked list, `A(list)` to turn one into an int array, and `T(3,9,20,null,null,15,7)` to build a tree.
+
+To add a stage, create the file and add a `<script>` line for it in `index.html`. Then check everything:
+
+```
+node tools/verify-dsa.js
+```
+
+This compiles every Java solution and runs its tests. The guide texts are written in our own words. LeetCode's problem statements are not copied.
+
 ## After changing code or content
 
 Browsers keep old copies of files. When you publish a change, raise the number in every `?v=4` in `index.html` and `js/app.js` (to `?v=5`, then `?v=6`, and so on) so everyone gets the new files.

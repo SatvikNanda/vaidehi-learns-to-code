@@ -1,7 +1,8 @@
 /* Fetches public LeetCode stats and saves them to content/leetcode.js for the tracker page.
    Run:  node tools/leetcode.js
    Needs Node 18 or newer. No password and no login: it reads public profile data only.
-   Usernames live in tools/leetcode-users.json (use "" for a spot that is still empty). */
+   Usernames live in tools/leetcode-users.json: "name" or { "username": "name", "name": "display name" }.
+   Use "" for a spot that is still empty. */
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -60,7 +61,9 @@ function load() {
   let totals = before && before.totals;
 
   for (let i = 0; i < names.length; i++) {
-    const username = String(names[i] || '').trim();
+    const entry = names[i];
+    const username = String(entry && typeof entry === 'object' ? entry.username : entry || '').trim();
+    const display = entry && typeof entry === 'object' && entry.name ? String(entry.name).trim() : '';
     const old = before && before.players && before.players.find(p => p.username === username);
     if (!username) { players.push({ slot: i + 1, username: null }); console.log('Player ' + (i + 1) + ': waiting for a username');  continue; }
     try {
@@ -78,7 +81,7 @@ function load() {
       /* Keep every solve we have ever seen, not only the latest 20. */
       const seen = new Map(((old && old.recent) || []).map(r => [r.slug + ':' + r.ts, r]));
       d.recentAcSubmissionList.forEach(r => seen.set(r.titleSlug + ':' + r.timestamp, { title: r.title, slug: r.titleSlug, ts: Number(r.timestamp) }));
-      const recent = [...seen.values()].sort((a, b) => b.ts - a.ts).slice(0, 300);
+      const recent = [...seen.values()].sort((a, b) => b.ts - a.ts).slice(0, 2000);
 
       /* One history point per day, so growth charts can be drawn later. */
       const history = ((old && old.history) || []).filter(h => h.d !== today);
@@ -92,6 +95,7 @@ function load() {
       players.push({
         slot: i + 1,
         username: u.username,
+        name: display || u.username,
         avatar: u.profile.userAvatar,
         ranking: u.profile.ranking,
         solved,

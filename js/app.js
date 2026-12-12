@@ -316,6 +316,8 @@
     show();
   }
 
+  window.VLC = { codeBox, esc, say, store, confetti, STUDENT };
+
   /* ---------- router ---------- */
   function route() {
     const [c, id] = location.hash.replace(/^#\/?/, '').split('/');
@@ -325,6 +327,7 @@
     scrollTo(0, 0);
     document.body.classList.toggle('wide', c === 'leetcode');
     if (c === 'leetcode') return renderLeetCode(app, say, STUDENT);
+    if (c === 'dsa') return renderDsa(app, id);
     const course = Object.prototype.hasOwnProperty.call(COURSES, c) ? COURSES[c] : null;
     if (!course) return homePage();
     if (id === 'final') return finalPage(c);
