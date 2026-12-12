@@ -323,6 +323,8 @@
     onChapter = false;
     $$('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === c));
     scrollTo(0, 0);
+    document.body.classList.toggle('wide', c === 'leetcode');
+    if (c === 'leetcode') return renderLeetCode(app, say, STUDENT);
     const course = Object.prototype.hasOwnProperty.call(COURSES, c) ? COURSES[c] : null;
     if (!course) return homePage();
     if (id === 'final') return finalPage(c);
@@ -351,7 +353,7 @@
   let pending = CONTENT_FILES.length;
   CONTENT_FILES.forEach(f => {
     const s = document.createElement('script');
-    s.src = 'content/' + f + '.js?v=3';
+    s.src = 'content/' + f + '.js?v=4';
     s.async = false;
     s.onload = s.onerror = () => {
       if (--pending === 0) unlock(() => { window.addEventListener('hashchange', route); route(); });

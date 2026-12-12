@@ -51,6 +51,16 @@ On a new computer, create `content/welcome.js` again before running the tool:
 window.WELCOME = { title: "Your heading", paragraphs: ["Your note."] };
 ```
 
+## The LeetCode Arena
+
+The 🏆 LeetCode page shows a dashboard for up to two LeetCode users: solved problems by difficulty, topic map, streaks, activity calendar and achievements. It only uses **public** profile data, so no password is needed. Code, per-problem attempts and time complexity are not public and are not shown.
+
+1. Put the usernames in `tools/leetcode-users.json`. Use `""` for a spot that is still empty.
+2. Run `node tools/leetcode.js` (Node 18 or newer). It saves `content/leetcode.js`.
+3. Commit and push `content/leetcode.js`, then raise the `?v=` numbers (see below).
+
+Each run adds one growth point per day and keeps every recent solve it has seen, so run it regularly.
+
 ## After changing code or content
 
-Browsers keep old copies of files. When you publish a change, raise the number in every `?v=3` in `index.html` and `js/app.js` (to `?v=4`, then `?v=5`, and so on) so everyone gets the new files.
+Browsers keep old copies of files. When you publish a change, raise the number in every `?v=4` in `index.html` and `js/app.js` (to `?v=5`, then `?v=6`, and so on) so everyone gets the new files.

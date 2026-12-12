@@ -1,0 +1,2 @@
+/* Made by tools/leetcode.js. Public LeetCode numbers. */
+window.LEETCODE = {"updated":"2026-12-12T11:09:29.891Z","totals":{"easy":979,"medium":2160,"hard":999},"players":[{"slot":1,"username":"SatvikLmntrix16","avatar":"https://assets.leetcode.com/users/default_avatar.jpg","ranking":5000001,"solved":{"easy":0,"medium":0,"hard":0},"submissions":{"total":0,"accepted":0},"calendar":{},"tags":[],"languages":[],"badges":[],"recent":[],"history":[{"d":"2026-12-12","e":0,"m":0,"h":0}]},{"slot":2,"username":null}]};
