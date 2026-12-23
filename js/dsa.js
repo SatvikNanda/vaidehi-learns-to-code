@@ -1,4 +1,4 @@
-/* The DSA Roadmap: a guided order of LeetCode problems. Solving one on LeetCode unlocks its Java guide here.
+﻿/* The DSA Roadmap: a guided order of LeetCode problems. Solving one on LeetCode unlocks its Java guide here.
    Problems live in content/dsa/*.js. Solved problems come from window.LEETCODE (tools/leetcode.js),
    plus a "I solved this already" tick that is saved in this browser. */
 (function () {
@@ -76,7 +76,7 @@
         const tick = ok && !manual ? '<span class="auto" title="Found on your LeetCode profile">✓ tracked</span>'
           : `<button type="button" class="tick${manual ? ' on' : ''}" data-slug="${esc(p.slug)}" title="${manual ? 'Undo (saved in this browser)' : 'I already solved this (saved in this browser)'}">${manual ? '✓ marked' : 'I solved it'}</button>`;
         return `<li class="prow${ok ? ' done' : ''}${isNext ? ' next' : ''}">
-          <span class="node ${DIFF[p.diff]}">${ok ? '✓' : i + 1}</span>
+          <span class="pnode ${DIFF[p.diff]}">${ok ? '✓' : i + 1}</span>
           <a class="ptitle" href="${lc(p.slug)}" target="_blank" rel="noopener" title="Open on LeetCode">${esc(p.title)} <small>#${p.n} ↗</small></a>
           <span class="pill ${DIFF[p.diff]}">${p.diff}</span>
           ${isNext ? '<span class="nexttag">⭐ next</span>' : ''}

@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -356,7 +356,7 @@
   let pending = CONTENT_FILES.length;
   CONTENT_FILES.forEach(f => {
     const s = document.createElement('script');
-    s.src = 'content/' + f + '.js?v=5';
+    s.src = 'content/' + f + '.js?v=6';
     s.async = false;
     s.onload = s.onerror = () => {
       if (--pending === 0) unlock(() => { window.addEventListener('hashchange', route); route(); });
