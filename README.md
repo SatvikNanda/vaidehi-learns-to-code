@@ -77,4 +77,4 @@ This compiles every Java solution and runs its tests. The guide texts are writte
 
 ## After changing code or content
 
-Browsers keep old copies of files. When you publish a change, raise the number in every `?v=6` in `index.html` and `js/app.js` (to `?v=6`, then `?v=7`, and so on) so everyone gets the new files.
+Browsers keep old copies of files. When you publish a change, raise the number in every `?v=7` in `index.html` and `js/app.js` (to `?v=7`, then `?v=7`, and so on) so everyone gets the new files.

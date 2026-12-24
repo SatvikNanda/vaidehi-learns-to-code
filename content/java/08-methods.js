@@ -125,6 +125,75 @@ public class Main {
 0
 :::
 
+## Reading a LeetCode method
+On LeetCode you never write {{main}}. You get an empty method inside a class called {{Solution}} and fill it in. The **first line tells you almost everything**.
+
+:::code norun
+class Solution {
+    public List<String> fizzBuzz(int n) {
+        // your code goes here
+    }
+}
+:::
+
+| Part | What it tells you |
+| {{public}} | LeetCode's code must be able to call it, so keep it |
+| {{List<String>}} | the **return type**: you must hand back a list of Strings |
+| {{fizzBuzz}} | the method name: never rename it |
+| {{int n}} | the **input**: one whole number, called n |
+
+The return type is the hint for the **shape of your answer**:
+| Return type | Meaning |
+| {{int}} / {{long}} | one number, such as a count or a sum |
+| {{boolean}} | yes or no: return {{true}} or {{false}} |
+| {{String}} | one piece of text |
+| {{int[]}} | an array of numbers (its size is fixed) |
+| {{List<Integer>}} | a list that can grow while you build it |
+| {{void}} | return nothing: change the input itself (in place) |
+
+:::warn The compiler error everyone meets
+If the return type is not {{void}}, **every path must end in a return**. Forgetting it gives "missing return statement". This is the reason a freshly pasted empty LeetCode method does not compile.
+:::
+
+## From problem statement to method
+Before typing, answer four questions about the problem:
+:::flow Think before you type
+1. Input: what goes in, and what are its type and limits?
+2. Output: what must come out? (the return type tells you)
+3. Do a small example by hand, and notice each question you ask along the way
+4. Turn those questions into a loop plus if / else, then return
+:::
+
+A runnable example with a **different** problem. Return the squares of 1 to n as a list:
+
+:::code
+import java.util.*;
+
+public class Main {
+    static List<Integer> squares(int n) {
+        List<Integer> result = new ArrayList<>();
+        for (int i = 1; i <= n; i++) {
+            result.add(i * i);
+        }
+        return result;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(squares(5));
+    }
+}
+===
+[1, 4, 9, 16, 25]
+:::
+
+:::satvik
+Notice the habit: **make an empty result first, fill it in a loop, return it at the end.** A huge number of LeetCode problems follow this shape.
+:::
+
+:::tip Constraints are a hint too
+"1 <= n <= 10^4" means a simple loop over n is fast enough. If it said 10^9, a plain loop would be too slow and you would need a cleverer idea.
+:::
+
 :::real
 {{sendOtp()}}, {{calculateInterest()}}, {{validatePassword()}}: real software is a collection of small, well-named methods.
 :::
@@ -239,4 +308,16 @@ Q What must a method declared as int always do on every path?
 - Take an int
 - Be named int
 ! The compiler enforces it.
+Q A LeetCode method starts with public List<String> solve(int n). What must it return?
++ A list of Strings
+- A single String
+- An int
+- Nothing
+! The return type comes before the method name.
+Q What is the usual shape of a solution that returns a list of results?
++ Make an empty list, fill it in a loop, return it
+- Return the list before the loop
+- Use recursion only
+- Print each result instead
+! Build, then return.
 `);

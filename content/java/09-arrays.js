@@ -129,6 +129,72 @@ for (int[] row : grid) {
 4 5 6
 :::
 
+## Arrays in LeetCode problems
+Most problems hand you an array like {{int[] nums}} and ask a question about it. Your first moves, every time:
+:::flow The array routine
+Check the edge cases first: what if the array has 1 item, or is empty?
+Pick the loop: a normal for loop when you need the index, for-each when you only need the values
+Decide what to remember while looping (a sum, a best so far, a count)
+Return it after the loop
+:::
+
+:::warn Off-by-one
+The last valid index is {{nums.length - 1}}. A loop that says {{i <= nums.length}} runs one step too far and crashes. Loop with {{i < nums.length}}.
+:::
+
+## Array or List: let the return type decide
+| You want to return | Use |
+| a **known number** of items | {{new int[size]}} (size is fixed) |
+| an **unknown number** of items | {{ArrayList}}, which grows with {{add()}} |
+
+:::code
+import java.util.*;
+
+public class Main {
+    static List<Integer> evens(int[] nums) {
+        List<Integer> out = new ArrayList<>();
+        for (int n : nums) {
+            if (n % 2 == 0) out.add(n);
+        }
+        return out;
+    }
+
+    static int[] doubled(int[] nums) {
+        int[] out = new int[nums.length];
+        for (int i = 0; i < nums.length; i++) {
+            out[i] = nums[i] * 2;
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        int[] data = {3, 8, 10, 5};
+        System.out.println(evens(data));
+        System.out.println(Arrays.toString(doubled(data)));
+    }
+}
+===
+[8, 10]
+[6, 16, 20, 10]
+:::
+
+The number of evens was **not known in advance**, so a list fit. The doubled array always has the **same size** as the input, so an array fit.
+
+:::warn Printing an array
+{{System.out.println(arr)}} prints something like {{[I@1b6d3586}}. Use {{Arrays.toString(arr)}}. A **List** prints nicely by itself.
+:::
+
+:::satvik
+When a LeetCode answer is a **list of results**, the return type decides the container. Read the first line of the method before you plan anything.
+:::
+
+## Think like this on any array problem
+1. **Restate it:** "For every element I want to ...".
+2. **Hand example:** do it on a tiny array and write down the question you ask at each element.
+3. **Pattern:** a loop over the array, with one or two variables remembering things.
+4. **Check the edges:** one element, all equal, negatives.
+5. **Complexity:** one loop over n items is O(n) time. A new result array of size n is O(n) space.
+
 :::real
 Seat maps in cinemas, chess boards, image pixels and monthly sales figures.
 :::
@@ -241,4 +307,16 @@ Q Default value of elements in a new String[] array?
 - 0
 - "null"
 ! Object references default to null.
+Q Which loop condition is correct for visiting every element of nums?
++ i < nums.length
+- i <= nums.length
+- i < nums.length - 2
+- i == nums.length
+! The last valid index is length - 1.
+Q You must return an unknown number of items. Which container fits best?
++ ArrayList
+- int[] with a guessed size
+- A single int
+- String
+! A list grows as you add.
 `);
