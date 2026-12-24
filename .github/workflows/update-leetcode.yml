@@ -1,0 +1,30 @@
+name: Update LeetCode stats
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'   # every 3 hours
+  workflow_dispatch:         # the "Update now" button on the website opens this
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/leetcode.js
+      - name: Commit if changed
+        run: |
+          git config user.name "leetcode-bot"
+          git config user.email "leetcode-bot@users.noreply.github.com"
+          if git diff --quiet content/leetcode.js; then
+            echo "No changes"
+          else
+            git add content/leetcode.js
+            git commit -m "Update LeetCode stats"
+            git push
+          fi

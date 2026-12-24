@@ -316,7 +316,7 @@
     show();
   }
 
-  window.VLC = { codeBox, esc, say, store, confetti, STUDENT };
+  window.VLC = { updateBtn: () => `<p class="updrow"><a class="updbtn" target="_blank" rel="noopener" href="https://github.com/SatvikNanda/vaidehi-learns-to-code/actions/workflows/update-leetcode.yml">🔄 Update now</a><small>Updates by itself every 3 hours. To update right now: Update now, then Run workflow, and refresh the site in about a minute.</small></p>`, codeBox, esc, say, store, confetti, STUDENT };
 
   /* ---------- router ---------- */
   function route() {
@@ -356,7 +356,7 @@
   let pending = CONTENT_FILES.length;
   CONTENT_FILES.forEach(f => {
     const s = document.createElement('script');
-    s.src = 'content/' + f + '.js?v=7';
+    s.src = 'content/' + f + '.js?v=8';
     s.async = false;
     s.onload = s.onerror = () => {
       if (--pending === 0) unlock(() => { window.addEventListener('hashchange', route); route(); });

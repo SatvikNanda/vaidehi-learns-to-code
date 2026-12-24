@@ -211,7 +211,7 @@
     const ready = data.players.filter(p => p.solved);
     const both = data.players.length > 1 && data.players.slice(0, 2).every(p => p.solved);
     root.innerHTML = `<section class="hero arena"><div class="tag">⚔️ Practice together</div><h1>🏆 LeetCode Arena</h1>
-        <p class="sub">Every problem solved makes your brain a little stronger. Updated ${new Date(data.updated).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}.</p></section>
+        <p class="sub">Every problem solved makes your brain a little stronger. Updated ${new Date(data.updated).toLocaleString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })}.</p>${window.VLC.updateBtn()}</section>
       ${both ? versus(data.players[0], data.players[1]) : ''}
       <section class="arena-grid">${data.players.map(p => p.solved ? playerCard(p, today) : emptyCard(p)).join('')}</section>
       <p class="center sub">Numbers come from public LeetCode profiles. Code and time complexity are not public, so they are not shown here.</p>`;

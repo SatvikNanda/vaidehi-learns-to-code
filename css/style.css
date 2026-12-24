@@ -348,3 +348,8 @@ body.wide main { max-width: 1180px; }
   .brand { font-size: 1.1rem; }
 }
 @media (max-width: 400px) { .brand { display: none; } #top { justify-content: center; } }
+
+.updrow { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: center; margin-top: .8rem; }
+.updbtn { background: var(--brand); color: #fff; padding: .45rem 1rem; border-radius: 99px; font-weight: 700; text-decoration: none; }
+.updbtn:hover { filter: brightness(1.1); }
+.updrow small { color: var(--soft); max-width: 36rem; }

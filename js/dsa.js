@@ -96,7 +96,7 @@
 
     const soon = UPCOMING.map(([i, n]) => `<div class="soon"><span>${i}</span><b>${esc(n)}</b><small>🔒 coming soon</small></div>`).join('');
     root.innerHTML = `<section class="hero arena"><div class="tag">🗺️ Guided path</div><h1>🗺️ DSA Roadmap</h1>
-        <p class="sub">Solve LeetCode problems in this order. Each one you finish unlocks its Java solution, the key concept, the trick and the complexity.</p>${chips}</section>
+        <p class="sub">Solve LeetCode problems in this order. Each one you finish unlocks its Java solution, the key concept, the trick and the complexity.</p>${chips}${window.VLC.updateBtn()}</section>
       <section class="topdash"><div class="ringbox">${ring(done, list.length)}<small>solved by ${esc(me.name || me.username)}</small></div>${next}</section>
       ${stageHtml}
       <h2 class="center">Coming next</h2><section class="soongrid">${soon}</section>
